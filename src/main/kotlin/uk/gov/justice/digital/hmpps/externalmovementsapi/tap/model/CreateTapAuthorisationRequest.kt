@@ -25,7 +25,7 @@ import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.referencedat
 import java.time.LocalDate
 import java.time.LocalDateTime
 
-@ValidDateRange
+@ValidDateRange(184)
 @ValidStartAndEnd
 data class CreateTapAuthorisationRequest(
   val absenceTypeCode: String,

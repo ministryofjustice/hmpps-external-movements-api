@@ -92,7 +92,7 @@ class SearchTapOccurrenceIntTest(
         ),
       )
     }
-    authorisations.mapIndexed { idx, auth ->
+    authorisations.forEachIndexed { idx, auth ->
       givenTemporaryAbsenceOccurrence(
         temporaryAbsenceOccurrence(
           auth,
@@ -102,10 +102,10 @@ class SearchTapOccurrenceIntTest(
       )
     }
 
-    val res = searchTapOccurrences(prisonCode, start, end).successResponse<TapOccurrenceSearchResponse>()
+    (val content, val metadata) = searchTapOccurrences(prisonCode, start, end).successResponse<TapOccurrenceSearchResponse>()
 
-    assertThat(res.content.size).isEqualTo(4)
-    assertThat(res.metadata.totalElements).isEqualTo(4)
+    assertThat(content.size).isEqualTo(4)
+    assertThat(metadata.totalElements).isEqualTo(4)
   }
 
   @Test

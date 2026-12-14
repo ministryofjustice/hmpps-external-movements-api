@@ -96,10 +96,10 @@ class SearchTapAuthorisationIntTest(
       temporaryAbsenceAuthorisation(prisonCode, start = end.plusDays(1), end = end.plusDays(2)),
     )
 
-    val res = searchTapAuthorisations(prisonCode, start, end).successResponse<TapAuthorisationSearchResponse>()
+    (val content, val metadata) = searchTapAuthorisations(prisonCode, start, end).successResponse<TapAuthorisationSearchResponse>()
 
-    assertThat(res.content.size).isEqualTo(5)
-    assertThat(res.metadata.totalElements).isEqualTo(5)
+    assertThat(content.size).isEqualTo(5)
+    assertThat(metadata.totalElements).isEqualTo(5)
   }
 
   @Test
@@ -124,30 +124,28 @@ class SearchTapAuthorisationIntTest(
       ),
     )
 
-    listOf(
-      givenTemporaryAbsenceAuthorisation(
-        temporaryAbsenceAuthorisation(
-          prisonCode,
-          status = AuthorisationStatus.Code.PENDING,
-          start = start,
-          end = end.minusDays(1),
-        ),
+    givenTemporaryAbsenceAuthorisation(
+      temporaryAbsenceAuthorisation(
+        prisonCode,
+        status = AuthorisationStatus.Code.PENDING,
+        start = start,
+        end = end.minusDays(1),
       ),
-      givenTemporaryAbsenceAuthorisation(
-        temporaryAbsenceAuthorisation(
-          prisonCode,
-          status = AuthorisationStatus.Code.PENDING,
-          start = start.plusDays(1),
-          end = end,
-        ),
+    )
+    givenTemporaryAbsenceAuthorisation(
+      temporaryAbsenceAuthorisation(
+        prisonCode,
+        status = AuthorisationStatus.Code.PENDING,
+        start = start.plusDays(1),
+        end = end,
       ),
     )
 
-    val res = searchTapAuthorisations(prisonCode, start, end, AuthorisationStatus.Code.PENDING)
+    (val content, val metadata) = searchTapAuthorisations(prisonCode, start, end, AuthorisationStatus.Code.PENDING)
       .successResponse<TapAuthorisationSearchResponse>()
 
-    assertThat(res.content.size).isEqualTo(2)
-    assertThat(res.metadata.totalElements).isEqualTo(2)
+    assertThat(content.size).isEqualTo(2)
+    assertThat(metadata.totalElements).isEqualTo(2)
   }
 
   @Test
@@ -305,17 +303,20 @@ class SearchTapAuthorisationIntTest(
       ),
     )
 
-    val res = searchTapAuthorisations(prisonCode, isAccompanied = null).successResponse<TapAuthorisationSearchResponse>()
+    val res =
+      searchTapAuthorisations(prisonCode, isAccompanied = null).successResponse<TapAuthorisationSearchResponse>()
     assertThat(res.content.size).isEqualTo(2)
     assertThat(res.metadata.totalElements).isEqualTo(2)
     assertThat(res.content.map { it.id }).containsExactlyInAnyOrder(accompanied.id, unaccompanied.id)
 
-    val res1 = searchTapAuthorisations(prisonCode, isAccompanied = true).successResponse<TapAuthorisationSearchResponse>()
+    val res1 =
+      searchTapAuthorisations(prisonCode, isAccompanied = true).successResponse<TapAuthorisationSearchResponse>()
     assertThat(res1.content.size).isEqualTo(1)
     assertThat(res1.metadata.totalElements).isEqualTo(1)
     assertThat(res1.content.single().id).isEqualTo(accompanied.id)
 
-    val res2 = searchTapAuthorisations(prisonCode, isAccompanied = false).successResponse<TapAuthorisationSearchResponse>()
+    val res2 =
+      searchTapAuthorisations(prisonCode, isAccompanied = false).successResponse<TapAuthorisationSearchResponse>()
     assertThat(res2.content.size).isEqualTo(1)
     assertThat(res2.metadata.totalElements).isEqualTo(1)
     assertThat(res2.content.single().id).isEqualTo(unaccompanied.id)

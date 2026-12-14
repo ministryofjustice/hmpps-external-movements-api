@@ -9,7 +9,7 @@ import uk.gov.justice.digital.hmpps.externalmovementsapi.model.ValidStartAndEnd
 import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.authorisation.TemporaryAbsenceAuthorisation
 import java.time.LocalDate
 
-@ValidDateRange
+@ValidDateRange(184)
 @ValidStartAndEnd
 data class ChangeAuthorisationDateRange(
   override val start: LocalDate,

@@ -21,7 +21,7 @@ import java.util.UUID
 @Table(name = "migration_system_audit")
 class MigrationSystemAudit(
   @Id
-  @Column("id")
+  @Column(name = "id")
   val uuid: UUID,
   @Column(name = "created_at", nullable = false)
   val createdAt: LocalDateTime,

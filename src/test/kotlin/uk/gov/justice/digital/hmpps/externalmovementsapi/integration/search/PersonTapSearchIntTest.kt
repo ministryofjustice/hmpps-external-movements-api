@@ -117,7 +117,7 @@ class PersonTapSearchIntTest(
         ),
       )
     }
-    authorisations.mapIndexed { idx, auth ->
+    authorisations.forEachIndexed { idx, auth ->
       givenTemporaryAbsenceOccurrence(
         temporaryAbsenceOccurrence(
           auth,

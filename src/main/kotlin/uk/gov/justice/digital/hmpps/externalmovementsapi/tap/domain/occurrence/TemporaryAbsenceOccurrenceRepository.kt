@@ -24,6 +24,7 @@ import uk.gov.justice.digital.hmpps.externalmovementsapi.domain.referencedata.Re
 import uk.gov.justice.digital.hmpps.externalmovementsapi.domain.referencedata.ReferenceDataDomain
 import uk.gov.justice.digital.hmpps.externalmovementsapi.exception.NotFoundException
 import uk.gov.justice.digital.hmpps.externalmovementsapi.model.DateRange
+import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.FindOccurrenceIdsRepository
 import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.authorisation.TemporaryAbsenceAuthorisation
 import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.referencedata.AccompaniedBy
 import uk.gov.justice.digital.hmpps.externalmovementsapi.tap.domain.referencedata.OccurrenceStatus
@@ -39,7 +40,8 @@ import java.util.UUID
 interface TemporaryAbsenceOccurrenceRepository :
   JpaRepository<TemporaryAbsenceOccurrence, UUID>,
   JpaSpecificationExecutor<TemporaryAbsenceOccurrence>,
-  RefreshRepository<TemporaryAbsenceAuthorisation, UUID> {
+  RefreshRepository<TemporaryAbsenceAuthorisation, UUID>,
+  FindOccurrenceIdsRepository {
   @Query(
     """
     select 
