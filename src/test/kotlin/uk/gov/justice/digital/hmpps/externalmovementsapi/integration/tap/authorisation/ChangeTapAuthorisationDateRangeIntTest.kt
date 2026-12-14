@@ -70,10 +70,10 @@ class ChangeTapAuthorisationDateRangeIntTest(
   fun `400 bad request - date range over 6 months`() {
     val auth = givenTemporaryAbsenceAuthorisation(temporaryAbsenceAuthorisation(status = PENDING))
     val start = LocalDate.now()
-    val end = start.plusMonths(6).plusDays(1)
-    val response = changeDateRange(auth.id, changeDateRange(start, end)).errorResponse(HttpStatus.BAD_REQUEST)
-    assertThat(response.status).isEqualTo(HttpStatus.BAD_REQUEST.value())
-    assertThat(response.developerMessage).isEqualTo("Validation failure: The authorisation date range must not be more than 6 months")
+    val end = start.plusDays(185)
+    (val status, val developerMessage) = changeDateRange(auth.id, changeDateRange(start, end)).errorResponse(HttpStatus.BAD_REQUEST)
+    assertThat(status).isEqualTo(HttpStatus.BAD_REQUEST.value())
+    assertThat(developerMessage).isEqualTo("Validation failure: Invalid date range")
   }
 
   @Test

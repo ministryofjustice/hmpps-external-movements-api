@@ -32,6 +32,7 @@ data class PrisonsByIdsRequest(val prisonIds: Set<String>)
 
 data class Prison(@JsonAlias("prisonId") val code: String, @JsonAlias("prisonName") val name: String) {
   companion object {
+    const val PATTERN = "^\\w{3}$"
     fun default(code: String): Prison = Prison(code = code, name = code)
   }
 }

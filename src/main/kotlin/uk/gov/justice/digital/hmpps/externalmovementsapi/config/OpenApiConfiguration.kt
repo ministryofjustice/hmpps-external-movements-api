@@ -24,6 +24,7 @@ import org.springframework.expression.spel.support.StandardEvaluationContext
 import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.method.HandlerMethod
 import uk.gov.justice.digital.hmpps.externalmovementsapi.config.OpenApiTags.INTEGRATIONS
+import uk.gov.justice.digital.hmpps.externalmovementsapi.config.OpenApiTags.REPLICATION
 import uk.gov.justice.digital.hmpps.externalmovementsapi.config.OpenApiTags.SYNC
 import uk.gov.justice.digital.hmpps.externalmovementsapi.config.OpenApiTags.UI
 import java.time.LocalDate
@@ -34,8 +35,9 @@ import kotlin.collections.component2
 
 object OpenApiTags {
   const val INTEGRATIONS = "Integrations"
-  const val SYNC = "Sync"
   const val UI = "UI"
+  const val REPLICATION = "Schedule Replication"
+  const val SYNC = "Sync"
 }
 
 @Configuration
@@ -78,6 +80,7 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
       listOf(
         Tag().name(INTEGRATIONS).description("DPS integration endpoints"),
         Tag().name(UI).description("UI endpoints - not to be use by any other client"),
+        Tag().name(REPLICATION).description("Endpoints for schedule replication - not to be used by any other client"),
         Tag().name(SYNC).description("Legacy sync endpoints - not to be use by any other client"),
       ),
     )
@@ -96,7 +99,7 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
       ),
     )
     .addSecurityItem(SecurityRequirement().addList("bearer-jwt", listOf("read", "write")))
-    .also { PrimitiveType.enablePartialTime() }
+    .also { PrimitiveType.customClasses()[LocalTime::class.java.name] = PrimitiveType.PARTIAL_TIME }
 
   @Bean
   fun preAuthorizeCustomizer(): OperationCustomizer = OperationCustomizer { operation: Operation, handlerMethod: HandlerMethod ->
@@ -118,13 +121,14 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
         emptyList()
       }
       if (roles.isNotEmpty()) {
-        val rolesDescription = """
-            Requires one of the following roles:
-            ${roles.joinToString(prefix = "* ", separator = "${System.lineSeparator()}* ")}
-        """.trimMargin()
+        val rolesDescription =
+          """
+        Requires one of the following roles:
+        ${roles.joinToString(prefix = "* ", separator = "${System.lineSeparator()}* ")}
+          """.trimMargin()
         operation.description = operation.description?.let { des ->
           """
-            $des
+          $des
           """.trimMargin()
         } ?: rolesDescription
         roles.forEach { role ->
@@ -132,7 +136,6 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
         }
       }
     }
-
     operation
   }
 

@@ -86,7 +86,7 @@ import kotlin.reflect.KProperty1
 @NamedEntityGraph(
   name = "tap.occurrence.withAuth",
   attributeNodes = [
-    NamedAttributeNode("authorisation", "auth"),
+    NamedAttributeNode("authorisation", subgraph = "auth"),
   ],
   subgraphs = [
     NamedSubgraph(
